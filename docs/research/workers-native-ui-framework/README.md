@@ -8,16 +8,16 @@ Analysis: three rules follow. The fastest page runs no Worker code, because a st
 
 Recommendation: build a small, compiled, HTML-first framework for app-like pages, and tune Astro 7 for content-led sites. Gate the new build on the experiments at the end of this report, because no published measurement supports either choice on Workers.
 
-## Nothing here ran code on Workers, and most sources were read through a summarising tool
+## Nothing here ran code on Workers; a fact-check re-read 182 claims against raw sources
 
-This report synthesises six sets of research notes. The report writer opened no sources and ran no code. No fact-check log exists yet for this report.
+This report synthesises six sets of research notes. The report writer opened no sources and ran no code. Two independent checkers then re-read 182 load-bearing claims against primary sources on 9 December 2026. The verdicts are in [fact-check-workers-native-ui-framework.md](fact-check-workers-native-ui-framework.md).
 
 - **No benchmark ran on workerd or on deployed Workers.** Every performance figure for the platform comes from a published source.
 - **Two first-hand measurements exist.** One researcher bundled a button counter per framework with Rolldown on 9 December 2026 and measured the sizes. Another queried the `web-features` 3.49.0 and `@mdn/browser-compat-data` 8.1.12 datasets for browser support. Both are one-setup results.
 - **Read as raw text:** the Workers limits page, the changelog entries, key passages of the October 2025 benchmark post, workerd source files and READMEs, and the Cloudflare framework guides.
-- **Read only through a summarising fetch tool:** every platform page behind [notes/platform-primitives.md](notes/platform-primitives.md), most pages behind [notes/frameworks-on-workers.md](notes/frameworks-on-workers.md), and several Cloudflare blog posts listed in [notes/workerd-runtime-internals.md](notes/workerd-runtime-internals.md). Quoted text from those pages is the tool's extraction, not a checked quotation.
+- **Read only through a summarising fetch tool:** every platform page behind [notes/platform-primitives.md](notes/platform-primitives.md), most pages behind [notes/frameworks-on-workers.md](notes/frameworks-on-workers.md), and several Cloudflare blog posts listed in [notes/workerd-runtime-internals.md](notes/workerd-runtime-internals.md). The researchers' quotations from those pages were the tool's extraction. The fact-check re-read the claims in its log as raw text; quotations outside the log remain unchecked.
 - **Snippet-only or secondary claims** are marked "(snippet-only)" or "(secondary)" where they appear.
-- **Firefox 162** was scheduled for 8 December 2026. Its release was not confirmed, so its features are marked "scheduled".
+- **Firefox 162** is dated 8 December 2026 in the browser compatibility dataset. Nobody confirmed the release from Mozilla's own notes.
 
 ## Each term below carries one meaning in this report
 
@@ -140,7 +140,7 @@ Analysis, summarising the section:
 
 ## The primitives around the Worker decide page latency more than the renderer does
 
-This section draws on [notes/platform-primitives.md](notes/platform-primitives.md). All of its sources were read through a summarising fetch tool.
+This section draws on [notes/platform-primitives.md](notes/platform-primitives.md). The researchers read its sources through a summarising fetch tool; the fact-check re-read the claims in its log as raw text.
 
 ### A matching static asset is served without running the Worker
 
@@ -193,9 +193,11 @@ The docs conflict. The placement page says "Placement only affects the execution
 
 Recommendation: call a placed Worker through its `fetch` handler until a test settles the conflict. With Workers Cache and Smart Placement together, a full miss can cross between locations twice; a fix is planned ([Workers Cache post](https://blog.cloudflare.com/workers-cache/)).
 
-### Service bindings are free composition within 32 invocations
+### Service bindings add no latency within 32 invocations, and bill per call once Workers Cache is on
 
 "When you use Service Bindings, there is zero overhead or added latency", and both Workers run on the same thread by default ([service bindings](https://developers.cloudflare.com/workers/runtime-apis/bindings/service-bindings/index.md)). Binding calls incur no extra request fee ([pricing](https://developers.cloudflare.com/workers/platform/pricing/index.md)). A request allows at most 32 Worker invocations.
+
+Workers Cache changes both rules. Once it is enabled, binding calls bill as requests. Only `fetch()` calls on an entrypoint are cached: custom RPC methods "bypass the cache and always run the callee" ([Workers Cache limitations](https://developers.cloudflare.com/workers/cache/limitations/index.md)).
 
 RPC adds promise pipelining: dependent calls are sent without waiting for the first to complete ([Workers RPC](https://developers.cloudflare.com/workers/runtime-apis/rpc/index.md)). Cap'n Web brings the same model to the browser in under 10 kB. Its authors call it "still new and experimental" ([Cap'n Web post, September 2025](https://blog.cloudflare.com/capnweb-javascript-rpc-library/)).
 
@@ -305,7 +307,7 @@ This section draws on [notes/frameworks-on-workers.md](notes/frameworks-on-worke
 
 ### Cloudflare invests in Astro, vinext and the Vite plugin, not in a new rendering model
 
-The Cloudflare Vite plugin runs server code inside workerd during development and preview ([Vite plugin post, April 2025](https://blog.cloudflare.com/introducing-the-cloudflare-vite-plugin)). The Astro team joined Cloudflare on 16 January 2026; Astro stays MIT-licensed ([Astro joins Cloudflare](https://blog.cloudflare.com/astro-joins-cloudflare/)). VoidZero, the company behind Vite and Rolldown, joined on 4 June 2026 (snippet-only) ([VoidZero post](https://blog.cloudflare.com/voidzero-joins-cloudflare)).
+The Cloudflare Vite plugin runs server code inside workerd during development and preview ([Vite plugin post, April 2025](https://blog.cloudflare.com/introducing-the-cloudflare-vite-plugin)). The Astro team joined Cloudflare on 16 January 2026; Astro stays MIT-licensed ([Astro joins Cloudflare](https://blog.cloudflare.com/astro-joins-cloudflare/)). VoidZero, the company behind Vite and Rolldown, joined on 4 June 2026 ([VoidZero post](https://blog.cloudflare.com/voidzero-joins-cloudflare)).
 
 Analysis: every Cloudflare-targeted framework found is a port or wrapper of a general model. None compiles templates against Workers-only primitives. That list reflects what the research found, not an exhaustive audit ([notes/unconventional-edge-ui-designs.md](notes/unconventional-edge-ui-designs.md)).
 
@@ -340,7 +342,7 @@ One React issue reports throughput falling from 329 to 29 requests per second wi
 
 **vinext.** Cloudflare reimplemented the Next.js API surface on Vite. Its maturity signals conflict:
 
-- The 1.0 post of 28 September 2026 says it "graduates from an AI experiment to a production-ready framework" ([Vinext 1.0](https://blog.cloudflare.com/vinext-nextjs-on-vite/)).
+- The page description of the 1.0 post of 28 September 2026 says it "graduates from an AI experiment to a production-ready framework" ([Vinext 1.0](https://blog.cloudflare.com/vinext-nextjs-on-vite/)).
 - Cloudflare's Next.js guide, modified 5 November 2026, says "vinext is in beta" and also recommends it as the default ([Next.js guide](https://developers.cloudflare.com/workers/framework-guides/web-apps/nextjs/)).
 - The README says "Under active development" and "not yet a drop-in replacement for every application or production workload" ([vinext README](https://github.com/cloudflare/vinext)).
 
@@ -352,7 +354,7 @@ The launch claims of 4.4 times faster builds and 57% smaller client bundles have
 
 **RedwoodSDK.** Version 1.0 shipped 11 March 2026 as a Cloudflare-only Vite plugin with Server Components and realtime. It publishes no performance numbers ([RedwoodSDK 1.0](https://rwsdk.com/blog/redwood-v1-getting-out-of-the-weeds)).
 
-Server bundle sizes span three orders of magnitude: a Hono sample at 11.47 KiB ([Hono docs](https://hono.dev/docs/)), a 33-route vinext app at 270.1 KB gzip ([vinext benchmarks](https://vinext.dev/benchmarks)), and an OpenNext starter at 8 MiB ([changelog, June 2025](https://developers.cloudflare.com/changelog/post/2025-06-05-open-next-size/)).
+Server bundle sizes span nearly three orders of magnitude (about 700 times): a Hono sample at 11.47 KiB ([Hono docs](https://hono.dev/docs/)), a 33-route vinext app at 270.1 KB gzip ([vinext benchmarks](https://vinext.dev/benchmarks)), and an OpenNext starter at 8 MiB ([changelog, June 2025](https://developers.cloudflare.com/changelog/post/2025-06-05-open-next-size/)).
 
 ### The same five moves tune every framework
 
@@ -380,7 +382,7 @@ None of these checklists has been validated by measurement. The framework-specif
 
 1. Set `NODE_ENV=production`; an unset value runs React in development mode.
 2. vinext: run `npx vinext check` first. Deploy with `--warm-cache`. Choose `workersCacheCdnAdapter()`. Do not depend on Cache Components ([vinext README](https://github.com/cloudflare/vinext)).
-3. OpenNext: keep the adapter current. Use R2 with `withRegionalCache` in `long-lived` mode, not KV. Mark pages that must stream `force-dynamic`, because cacheable pages are buffered ([OpenNext performance tips](https://opennext.js.org/cloudflare/perf)).
+3. OpenNext: keep the adapter current. Use R2 with `withRegionalCache` in `long-lived` mode, not KV ([OpenNext performance tips](https://opennext.js.org/cloudflare/perf)). Mark pages that must stream `force-dynamic`; Cloudflare found OpenNext inhibits streaming for cacheable pages ([Cloudflare benchmarks post](https://blog.cloudflare.com/unpacking-cloudflare-workers-cpu-performance-benchmarks/)).
 4. React Router v8: use `@cloudflare/vite-plugin`, prerender static routes, and treat Server Components as unstable.
 5. Avoid native modules such as `sharp`; they cannot load in Workers.
 
@@ -407,15 +409,15 @@ Browsers parse HTML as it arrives. A preload scanner fetches resources ahead of 
 
 WebKit gates first paint on a heuristic of contentful pixels. The bug remains open ([WebKit bug 252413](https://bugs.webkit.org/show_bug.cgi?id=252413)). Community reports put Safari's threshold near 512 visible characters (not verified). Analysis: a streamed shell needs real visible content, not only a spinner.
 
-The 14 kB first-flight figure is a rule of thumb. QUIC specifies a similar initial window of ten datagrams ([RFC 9002](https://www.rfc-editor.org/rfc/rfc9002.html)). Median mobile HTML is 33 KB uncompressed.
+The 14 kB first-flight figure is a rule of thumb. QUIC specifies a similar initial window of ten datagrams ([RFC 9002](https://www.rfc-editor.org/rfc/rfc9002.html)). The median mobile HTML response is 33 KB; the chapter does not say whether that is compressed ([Page Weight](https://almanac.httparchive.org/en/2025/page-weight)).
 
 ### Speculation rules, view transitions and the back/forward cache replace a client router
 
 | Technique | Support | Evidence |
 |---|---|---|
-| Speculation rules (prefetch, prerender) | Chrome 109. Safari 27.3 beta, prefetch only. Firefox Nightly only | Ray-Ban: 43% better LCP (snippet-only) ([web.dev](https://web.dev/case-studies/rayban-speculation-rules)) |
+| Speculation rules (prefetch, prerender) | Chrome 109. Safari 27.3 beta, prefetch only. Firefox Nightly only | Ray-Ban: 43% better LCP ([web.dev](https://web.dev/case-studies/rayban-speculation-rules)) |
 | `prerender_until_script` | Chrome 144 origin trial; experimental | Pauses at the first blocking script ([Chrome blog](https://developer.chrome.com/blog/prerender-until-script-origin-trial)) |
-| Cross-document view transitions | Chrome 126, Safari 18.2, Firefox 162 (scheduled) | Both documents must opt in |
+| Cross-document view transitions | Chrome 126, Safari 18.2, Firefox 162 (release dated 8 December 2026 in BCD) | Both documents must opt in |
 | Back/forward cache | All engines | 1 in 5 mobile navigations is back or forward ([web.dev](https://web.dev/articles/bfcache)) |
 
 Support data: [BCD](https://www.npmjs.com/package/@mdn/browser-compat-data) and [web-features](https://www.npmjs.com/package/web-features). The two datasets disagree on Firefox view transitions; `web-features` 3.49.0 still lists Firefox as unsupported.
@@ -448,7 +450,7 @@ Analysis: a handler module costs one round trip on first use unless it was prelo
 
 ### An edge round trip fits the INP budget only after local feedback
 
-A user-initiated response feels instant within 100 ms ([web.dev: RAIL](https://web.dev/articles/rail)). Good INP is 200 ms or less, measured to the next paint ([web.dev: INP](https://web.dev/articles/inp)). Measured TCP connection time to Cloudflare was 50 ms in August 2026 data ([Cloudflare network performance](https://blog.cloudflare.com/network-performance-birthday-week-2026/)). Round-trip time at the 75th percentile is about 100 ms ([Performance Inequality Gap](https://infrequently.org/2025/11/performance-inequality-gap-2026/)).
+A user-initiated response feels instant within 100 ms ([web.dev: RAIL](https://web.dev/articles/rail)). Good INP is 200 ms or less, measured to the next paint ([web.dev: INP](https://web.dev/articles/inp)). Cloudflare cites a trimean TCP connection time of 50 ms as an example from closely contested networks, not as a global figure ([Cloudflare network performance](https://blog.cloudflare.com/network-performance-birthday-week-2026/)). Round-trip time at the 75th percentile is about 100 ms ([Performance Inequality Gap](https://infrequently.org/2025/11/performance-inequality-gap-2026/)).
 
 Analysis: one server-driven interaction on the 75th-percentile network lands near 150 to 250 ms. That suits open, submit, filter and navigate. It is too slow for typing, dragging, toggles and menus. Painting local feedback at once satisfies INP, because INP ends at the next paint.
 
@@ -474,11 +476,11 @@ This section draws on [notes/unconventional-edge-ui-designs.md](notes/unconventi
 
 - **Evidence:** cache keys include the entrypoint and `ctx.props`. Caching applies to service-binding and `ctx.exports` calls ([configuration](https://developers.cloudflare.com/workers/cache/configuration/index.md)).
 - **Drawbacks:** Worker-to-Worker calls bill as requests once caching is on. Each fragment counts toward 32 invocations per request.
-- **Feasibility:** medium. Whether a binding call passes through the cache is implied by one researcher's reading and stated by another's. Test it first.
+- **Feasibility:** medium. The docs state that caching applies to `fetch()` calls over service bindings and `ctx.exports`; nobody has measured it. Test it first.
 
 ### 3. Serve personalised pages as a few segment-keyed variants
 
-- **Evidence:** different `ctx.props` get separate entries, "which keeps multi-tenant responses isolated" ([Workers Cache post](https://blog.cloudflare.com/workers-cache/)).
+- **Evidence:** callers with different `ctx.props` "get separate cache entries", so one user's response cannot reach another's cache ([Workers Cache post](https://blog.cloudflare.com/workers-cache/)).
 - **Drawbacks:** a small uncached entrypoint still runs to map the cookie to a segment. Cookie bypass rules are undocumented.
 - **Feasibility:** medium. It suits A/B tests and logged-in versus logged-out variants.
 
@@ -526,7 +528,7 @@ This section draws on [notes/unconventional-edge-ui-designs.md](notes/unconventi
 
 ### 11. Speculate aggressively, because a cache hit bills no CPU
 
-- **Evidence:** prerender case studies report LCP gains of 17.9% to 43% (snippet-only) ([Monrif](https://web.dev/case-studies/monrif-cwv)). A cache hit costs one request charge.
+- **Evidence:** prerender case studies report LCP gains of 17.9% to 43% ([Monrif](https://web.dev/case-studies/monrif-cwv); [Ray-Ban](https://web.dev/case-studies/rayban-speculation-rules)). A cache hit costs one request charge.
 - **Drawbacks:** Chromium only for now. Personalised speculated pages still run the Worker.
 - **Feasibility:** high as a progressive enhancement.
 
@@ -539,7 +541,7 @@ This section draws on [notes/unconventional-edge-ui-designs.md](notes/unconventi
 ### 13. Load per-tenant interface code into facets
 
 - **Evidence:** a supervisor Durable Object can run a dynamically loaded class with its own SQLite database ([Durable Object Facets](https://developers.cloudflare.com/dynamic-workers/usage/durable-object-facets/index.md)).
-- **Drawbacks:** open beta, Paid only, with no published cold-load time.
+- **Drawbacks:** Workers Paid plan only ([Dynamic Workers pricing](https://developers.cloudflare.com/dynamic-workers/pricing/)), with no published cold-load time. Its beta status was not verified against the source.
 - **Feasibility:** low as a foundation; treat it as an extension point.
 
 ## Recommended design: compile to byte chunks, cache in three tiers, activate per interaction
@@ -571,7 +573,7 @@ Everything in this section is a recommendation built on the analysis above. None
 | 2. Workers Cache | Shared dynamic pages and segment variants | `max-age` plus `stale-while-revalidate`; `Cache-Tag`; purge on mutation |
 | 3. Shell plus holes in one response | Per-user pages | The Worker runs, flushes the constant shell and streams the holes |
 
-Make cache directives and tags part of the route definition, as Astro 7 does. Keep the Worker version in the cache key by default, and warm the cache at 0% traffic on deploy. Put a build hash in any fragment cache key. Treat KV and R2 response caches as legacy.
+Make cache directives and tags part of the route definition, as Astro 7 does. Keep the Worker version in the cache key by default, and warm the cache at 0% traffic on deploy. Put a build hash in any fragment cache key. Treat KV and R2 response caches as legacy. Budget for request charges: with Workers Cache on, static asset requests and binding calls bill at the standard request rate. Expose cacheable fragments through `fetch` handlers, because RPC methods bypass the cache.
 
 ### Interactivity: four layers, each used only when the one below cannot do the job
 
@@ -597,8 +599,8 @@ The rule for authors: typing, dragging, toggles and menus stay local. Open, subm
 1. Prerender in workerd, and emit `_headers`.
 2. Emit stable per-route `Link` headers that do not depend on query parameters, for Early Hints replay.
 3. Emit a speculation-rules block and the view-transition opt-in on every page.
-4. Emit per-route chunks, and test with `new_module_registry`.
-5. Pin a compatibility date of 2026-11-17 or later for spec-correct stream behaviour.
+4. Emit per-route chunks, so the new module registry compiles only the modules a request imports.
+5. Pin a compatibility date of 2026-11-17 or later, for the new module registry and spec-correct stream behaviour.
 6. Keep the top level free of pending promises, signals and Wasm.
 7. Publish hashed bundles with `Use-As-Dictionary`, and precompute `dcz` deltas against the previous deploy.
 8. Fail the build when a route exceeds its budget.
@@ -636,7 +638,7 @@ Opinion, with the reasoning shown.
 
 **What Astro does not offer, on the evidence read.** Its deferred regions arrive by a separate request and a client script, not in the same response. Its islands hydrate with a client library; it has no expression-level client compiler. Nothing read shows it emitting pre-encoded byte chunks or using Durable Object sessions. Nobody has published its CPU cost per render on Workers.
 
-**The case against React-based options.** React Router's Server Components are unstable. vinext's maturity signals conflict. The documented React costs on Workers sit in the React server runtime itself.
+**The case against React-based options.** React Router's Server Components are unstable. vinext's maturity signals conflict. The documented React costs on Workers sit partly in React itself (value streams, `JSON.parse` revivers) and partly in adapters and configuration.
 
 **Verdict.** Use tuned Astro 7 for content-led sites today. Build the new framework for app-like pages where same-response holes, a 2 kB activation floor and server-driven patches matter. Proceed past a prototype only if the first experiment shows a clear gap in CPU per render or time to first byte.
 
@@ -646,9 +648,9 @@ A new framework would complement Cloudflare's direction, which is compatibility 
 
 1. Does edge compression buffer streamed HTML before flushing, and does the answer differ between Gzip, Brotli and Zstandard?
 2. Does placement apply to RPC calls? Two primary pages conflict.
-3. Are static asset requests billed once Workers Cache is enabled? Two primary pages conflict.
+3. What does Workers Cache add to the bill for an asset-heavy page? The pricing page says static asset requests bill at the standard rate once it is enabled.
 4. Is vinext production-ready or beta? Cloudflare's own pages conflict.
-5. Does a service-binding or `ctx.exports` call pass through Workers Cache? What are the query-string and cookie rules?
+5. The docs say service-binding and `ctx.exports` `fetch()` calls pass through Workers Cache; does a test confirm it? What are the query-string and cookie rules?
 6. Are Early Hints generated from `Link` headers on Worker-generated responses?
 7. What does a cold start cost per megabyte today, and how often do non-enterprise sites see one?
 8. Are startup snapshots and code caching for user bundles live in production?
@@ -671,10 +673,10 @@ Each experiment answers a question that decides part of the design. Run them on 
 | 2 | Vary the response body: one string, one `Uint8Array`, a byte stream with few chunks, a value stream with many, an `IdentityTransformStream`; pre-encoded against encoded per request | CPU ms and garbage-collection share | The rendering pipeline |
 | 3 | Stream a shell, wait one second, stream a hole, under each edge compression default | When each chunk reaches the browser | Whether streaming works at all behind edge compression |
 | 4 | Flush a constant shell before a slow data fetch | Time to first byte and FCP against a buffered render | Idea 1 |
-| 5 | Probe Workers Cache: binding calls, `ctx.props` variants, query strings, cookies, asset billing, Early Hints replay | `Cf-Cache-Status`, invoices, 103 responses | Ideas 2 and 3; the billing conflict |
+| 5 | Probe Workers Cache: binding calls, `ctx.props` variants, query strings, cookies, asset billing, Early Hints replay | `Cf-Cache-Status`, invoices, 103 responses | Ideas 2 and 3; the request bill |
 | 6 | Call a placed Worker by `fetch` and by RPC | The `cf-placement` header and latency | The placement conflict |
 | 7 | Prototype `<template for>` output with the fallback patcher, and an inline event loader under `prerender_until_script` | Correctness per browser; patcher size; prerender completion | Idea 4 and the activation model |
-| 8 | Deploy bundles from 10 kB to 10 MB, with and without `new_module_registry` | Cold time to first byte on a low-traffic route | Bundle and route-chunk policy |
+| 8 | Deploy bundles from 10 kB to 10 MB, under the legacy and the new module registry | Cold time to first byte on a low-traffic route | Bundle and route-chunk policy |
 | 9 | Fetch a handler module on first interaction from static assets, on a throttled mobile profile | Time from event to handler run | Whether per-interaction loading is fast enough |
 
 Lower priority, after those nine: Durable Object wake latency for live sessions, Zstandard frame stitching, dictionary-compressed HTML, and a Wasm renderer against JavaScript string building.
