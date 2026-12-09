@@ -17,6 +17,7 @@ Add each topic below in the same PR.
 |---|---|
 | [scaffold-origins](scaffold-origins/README.md) | What three prior projects did, and what this scaffold took from each |
 | [font-sources](font-sources/README.md) | Licences and delivery of free font sources, behind the font sources reference |
+| [workers-native-ui-framework](workers-native-ui-framework/README.md) | In progress: how workerd works and what a UI framework built only for Cloudflare Workers should do with it |
 
 ## Cite, date, and say what was not verified
 
