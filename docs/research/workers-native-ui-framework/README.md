@@ -89,7 +89,7 @@ Source: [streams README](https://github.com/cloudflare/workerd/blob/main/src/wor
 
 A default value stream has a high-water mark of 1, so each chunk is a separate read. A byte stream with `highWaterMark: 4096` lets the runtime coalesce chunks ([Cloudflare benchmarks post](https://blog.cloudflare.com/unpacking-cloudflare-workers-cpu-performance-benchmarks/)). `IdentityTransformStream` is a native byte stream. A standard `TransformStream` has two full queues ([streams README](https://github.com/cloudflare/workerd/blob/main/src/workerd/api/streams/README.md)).
 
-James Snell of Cloudflare reports that each `read()` allocates promises and result objects. Each `TransformStream` adds promise machinery with no synchronous fast path ([A better streams API, February 2026](https://blog.cloudflare.com/a-better-web-streams-api/)). His throughput comparisons ran on Node.js and Chrome, not workerd.
+James Snell of Cloudflare reports that each `read()` allocates promises and result objects. Each `TransformStream` adds promise machinery with no synchronous fast path ([A better streams API, February 2026](https://blog.cloudflare.com/a-better-web-streams-api/)). His published benchmark tables come from Node.js v24 and Chrome. He says the gains also hold on Workers, Deno and Bun, but gives no workerd figures.
 
 Analysis: the cost is per chunk, not per byte. A framework should emit few, large `Uint8Array` chunks. It should avoid `TransformStream` and `TextEncoderStream` chains in the response path. For a small page with no I/O between chunks, a single body avoids the stream machinery.
 
@@ -113,11 +113,11 @@ Analysis: HTMLRewriter is a native stream splicer for HTML the framework did not
 
 Gap: no throughput figure or per-handler overhead is published for HTMLRewriter inside workerd.
 
-### Module loading is eager unless an opt-in flag is set
+### Module loading is eager before compatibility date 2026-11-17
 
-The existing module registry "compiles the entire Worker bundle up front, whether or not a module is imported". A rewritten registry compiles modules on first import. It is opt-in through the `new_module_registry` flag, which has no default date ([module registry post, September 2026](https://blog.cloudflare.com/workers-module-registry-nodejs/)). The Cloudflare Vite plugin uploads Rolldown's code-split module graph unchanged.
+The legacy module registry "compiles your entire Worker bundle up front, whether or not a given module ever gets imported". A rewritten registry compiles modules on first import ([module registry post, September 2026](https://blog.cloudflare.com/workers-module-registry-nodejs/)). It is the default from compatibility date 2026-11-17. Earlier dates opt in with the `new_module_registry` flag ([compatibility flags](https://developers.cloudflare.com/workers/configuration/compatibility-flags/)). The Cloudflare Vite plugin uploads Rolldown's code-split module graph unchanged.
 
-Analysis: per-route chunks do not reduce startup compilation today. They pay off once the flag is on, so a framework should emit them and test with the flag.
+Analysis: per-route chunks reduce startup compilation only under the new registry. A framework should emit them and pin a compatibility date of 2026-11-17 or later.
 
 ### Node compatibility costs nothing to enable, and Wasm rendering is unproven
 
@@ -158,13 +158,13 @@ It honours `Cache-Control`, including `stale-while-revalidate`, plus `Vary` and 
 
 The limits shape a framework. Only `GET` and `HEAD` are cached. Durable Object invocations are never cached. There is no pre-warm API. Zone cache rules do not apply ([limitations](https://developers.cloudflare.com/workers/cache/limitations/index.md)). The Worker version is in the key by default, so each deploy starts cold. `cross_version_cache` shares entries across versions ([configuration](https://developers.cloudflare.com/workers/cache/configuration/index.md)).
 
-The older Cache API stays per data centre. It has no tiering, no request collapsing and no `stale-while-revalidate` ([Cache API](https://developers.cloudflare.com/workers/runtime-apis/cache/index.md)). The Worker must run to call it.
+The older Cache API stays per data centre. It has no tiering and no `stale-while-revalidate` ([Cache API](https://developers.cloudflare.com/workers/runtime-apis/cache/index.md)). The notes also say it has no request collapsing; that page does not mention collapsing (not verified against the source). The Worker must run to call it.
 
-Three points are unresolved:
+Of three points the notes left open, a check against the primary pages on 9 December 2026 settled two:
 
-- **Static asset billing.** The launch post says static asset requests and Worker-to-Worker calls bill at the standard request rate once caching is enabled. The static assets page says asset requests are "free and unlimited". The notes could not reconcile the two.
-- **Cache key and cookies.** One researcher read in the launch post that keys include the query string. Another could not confirm it in the docs. The exact `Set-Cookie` bypass conditions are not documented in what was read.
-- **`ctx.cache.invalidate()`.** The docs name it; the launch post lists it as planned.
+- **Static asset billing.** Asset requests are "free and unlimited" until Workers Cache is enabled. With caching on, asset requests and Worker-to-Worker calls bill at the standard request rate ([pricing](https://developers.cloudflare.com/workers/platform/pricing/index.md), footnotes 3 and 4). The launch post says the same.
+- **Cache key and cookies.** The key includes the path and query string, and parameter order matters ([cache keys](https://developers.cloudflare.com/workers/cache/cache-keys/index.md)). That page says the standard automatic bypass rules for `Set-Cookie` and `Authorization` apply. Their exact conditions were not read.
+- **`ctx.cache.invalidate()`.** Still open: the docs name it; the launch post lists it as planned.
 
 ### Data location decides latency more than render CPU does
 
@@ -173,8 +173,8 @@ Analysis, a rough per-call budget assembled from the cited figures below; it is 
 | Store | Cost on the render path | Source |
 |---|---|---|
 | Durable Object SQLite, inside the object | "microseconds" per query, plus the hop to the object | [SQLite in Durable Objects, 2024](https://blog.cloudflare.com/sqlite-in-durable-objects/) |
-| KV, hot key | Under 1 ms for the hottest keys (snippet-only, 2024) | [Faster Workers KV](https://blog.cloudflare.com/faster-workers-kv) |
-| KV, cold read | p95 about 50 ms, p99 about 250 ms after August 2025 (snippet-only) | [KV changelog](https://developers.cloudflare.com/changelog/post/2025-08-22-kv-performance-improvements/) |
+| KV, hot key | Under 1 ms for the hottest keys, over 40% of KV requests (announced September 2024, rollout then pending) | [Faster Workers KV](https://blog.cloudflare.com/faster-workers-kv) |
+| KV, cold read | p95 about 50 ms, p99 about 250 ms after August 2025, measured inside KV's storage gateway Worker | [KV changelog](https://developers.cloudflare.com/changelog/post/2025-08-22-kv-performance-improvements/) |
 | D1 or a Hyperdrive database | 1 to 3 ms per query when placed nearby; 20 to 30 ms from a distant region | [How Hyperdrive works](https://developers.cloudflare.com/hyperdrive/concepts/how-hyperdrive-works/index.md) |
 
 The Hyperdrive figures are extended to D1 by analogy. KV changes "may take up to 60 seconds or more" to appear elsewhere ([How KV works](https://developers.cloudflare.com/kv/concepts/how-kv-works/index.md)). Analysis: KV suits configuration and rendered fragments, not read-your-own-writes state.
@@ -189,7 +189,7 @@ Gap: Cloudflare publishes no end-to-end percentile for a D1 query, a Worker-to-o
 
 Placement supports automatic `mode = "smart"` and explicit hints such as `region = "aws:us-east-1"` ([Placement](https://developers.cloudflare.com/workers/configuration/placement/index.md)). Cloudflare recommends an edge Worker for routing and a placed back-end Worker joined by a service binding. Smart Placement is still described as beta.
 
-The docs conflict. The placement page says "Placement affects only fetch event handlers. It does not affect RPC methods or named entrypoints." The RPC page says Smart Placement "is currently ignored when making RPC calls" ([Workers RPC](https://developers.cloudflare.com/workers/runtime-apis/rpc/index.md)). Yet the placement page's own example calls the placed Worker over RPC.
+The docs conflict. The placement page says "Placement only affects the execution of fetch event handlers. It does not affect RPC methods or named entrypoints." The RPC page says Smart Placement "is currently ignored when making RPC calls" ([Workers RPC](https://developers.cloudflare.com/workers/runtime-apis/rpc/index.md)). Yet the placement page's own example calls the placed Worker over RPC.
 
 Recommendation: call a placed Worker through its `fetch` handler until a test settles the conflict. With Workers Cache and Smart Placement together, a full miss can cross between locations twice; a fix is planned ([Workers Cache post](https://blog.cloudflare.com/workers-cache/)).
 
@@ -203,7 +203,7 @@ RPC adds promise pipelining: dependent calls are sent without waiting for the fi
 
 Cloudflare builds 103 Early Hints by caching `Link` preload and preconnect headers from earlier responses. The cache key is the URL without its query string ([Early Hints](https://developers.cloudflare.com/cache/advanced-configuration/early-hints/index.md)). The Worker does not send the 103 itself ([Workers example](https://developers.cloudflare.com/workers/examples/103-early-hints)). A cached 103 can reach an unauthenticated visitor before a 403.
 
-The Pages migration matrix lists Early Hints on Workers as "workaround available", without detail ([migration guide](https://developers.cloudflare.com/workers/static-assets/migration-guides/migrate-from-pages/index.md)). Gap: whether hints are generated from `Link` headers on Worker-generated responses needs a test.
+The Pages migration matrix marks Early Hints on Workers as "Unsupported, workaround available". Its footnote says Workers can use them when the zone setting is on and the Worker sends `Link` headers ([migration guide](https://developers.cloudflare.com/workers/static-assets/migration-guides/migrate-from-pages/index.md)). Gap: no measurement confirms this for Worker-generated responses, so it still needs a test.
 
 "Speed Brain will not prefetch on routes that run Workers" ([Speed Brain](https://developers.cloudflare.com/speed/optimization/content/speed-brain/index.md)). Analysis: a Workers framework must ship its own speculation rules.
 
@@ -213,15 +213,15 @@ Cloudflare compresses responses to visitors with Gzip, Brotli or Zstandard. The 
 
 Zone features that rewrite HTML, such as Rocket Loader and Email Address Obfuscation, force a decompress and recompress ([content compression](https://developers.cloudflare.com/speed/optimization/content/compression/)).
 
-Shared compression dictionaries reached open beta on 30 April 2026 in passthrough mode. Cloudflare forwards `dcb` and `dcz` responses and does not compute them ([changelog](https://developers.cloudflare.com/changelog/post/2026-04-30-shared-dictionaries-passthrough-beta/)). Cloudflare's lab test cut a 272 KB bundle from 92.1 KB with gzip to 2.6 KB against the previous version ([shared dictionaries post](https://blog.cloudflare.com/shared-dictionaries)). That figure is vendor-reported.
+Shared compression dictionaries reached open beta on 30 April 2026 in passthrough mode. Cloudflare forwards `dcb` and `dcz` responses and does not compute them ([changelog](https://developers.cloudflare.com/changelog/post/2026-04-30-shared-dictionaries-passthrough-beta/)). Cloudflare's lab test cut a 272 KB bundle from 92.2 KB with gzip to 2.6 KB against the previous version ([shared dictionaries post](https://blog.cloudflare.com/shared-dictionaries)). That figure is vendor-reported.
 
-Gap: no source measures whether edge compression buffers streamed HTML before flushing. Gzip and Brotli encoders buffer until a block fills unless flushed ([Marko streaming docs](https://markojs.com/docs/explanation/streaming)). This gap could defeat the whole streaming design, so it is the first experiment.
+Gap: no source measures whether edge compression buffers streamed HTML before flushing. Marko's docs warn that automatic gzip and Brotli compression can delay small chunks when buffer sizes are set high ([Marko streaming docs](https://markojs.com/docs/explanation/streaming)). This gap could defeat the whole streaming design, so it is the first experiment.
 
 ### Pricing bills CPU and requests, never waiting
 
 The Paid plan bills $0.30 per million requests past 10 million and $0.02 per million CPU milliseconds past 30 million. There is "No charge or limit for duration" and no egress charge ([pricing](https://developers.cloudflare.com/workers/platform/pricing/index.md)).
 
-Analysis: the cheapest page is also the fastest. Waiting on data and streaming cost nothing. Prerendered pages cost nothing, subject to the billing conflict above. Cache hits cost a request and no CPU.
+Analysis: the cheapest page is also the fastest. Waiting on data and streaming cost nothing. Prerendered pages cost nothing unless Workers Cache is enabled, which bills each asset request. Cache hits cost a request and no CPU.
 
 ### A hibernating Durable Object holds idle WebSockets at no duration charge
 
