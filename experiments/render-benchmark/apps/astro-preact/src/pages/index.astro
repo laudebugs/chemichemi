@@ -1,0 +1,19 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import Footer from '../components/Footer.astro';
+import ProductGrid from '../components/ProductGrid';
+import { products } from '../products';
+
+const title = 'All products';
+---
+
+<Layout title={`${title} | Chemichemi Goods`}>
+  <Header />
+  <Breadcrumb current={title} />
+  <main>
+    <ProductGrid client:load title={title} products={products} />
+  </main>
+  <Footer />
+</Layout>

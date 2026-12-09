@@ -1,0 +1,19 @@
+static const COLUMNS = [
+  { heading: "Shop", links: ["New arrivals", "Bestsellers", "Gift cards", "Sale", "All products"] },
+  { heading: "Help", links: ["Contact us", "Shipping", "Returns", "Warranty", "FAQ"] },
+  { heading: "Company", links: ["About", "Careers", "Press", "Sustainability", "Stores"] },
+  { heading: "Legal", links: ["Terms", "Privacy", "Cookies", "Accessibility", "Imprint"] },
+];
+
+<footer class="site-footer">
+  <for|column| of=COLUMNS>
+    <div>
+      <h3>${column.heading}</h3>
+      <ul>
+        <for|link| of=column.links>
+          <li><a href="#">${link}</a></li>
+        </for>
+      </ul>
+    </div>
+  </for>
+</footer>

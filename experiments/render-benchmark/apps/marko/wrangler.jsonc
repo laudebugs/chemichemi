@@ -1,0 +1,7 @@
+// The Marko Run Cloudflare adapter supplies `main` and `assets` at build time
+// and emits the merged config to dist/ssr/wrangler.json.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "render-benchmark-marko",
+  "compatibility_date": "2026-11-17"
+}

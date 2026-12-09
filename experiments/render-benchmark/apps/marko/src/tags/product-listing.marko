@@ -1,0 +1,21 @@
+static const COMPARE_PRICE = {
+  ascending: (a, b) => a.priceCents - b.priceCents,
+  descending: (a, b) => b.priceCents - a.priceCents,
+};
+
+// null keeps the catalogue order; each click then flips between the two price orders.
+<let/order=null>
+<const/nextOrder=order === "ascending" ? "descending" : "ascending">
+<const/shownProducts=order ? input.products.toSorted(COMPARE_PRICE[order]) : input.products>
+
+<div class="toolbar">
+  <h1>${input.title}</h1>
+  <button type="button" data-testid="sort" onClick() { order = nextOrder }>
+    Sort by price: ${nextOrder === "ascending" ? "low to high" : "high to low"}
+  </button>
+</div>
+<div class="grid">
+  <for|product| of=shownProducts by="id">
+    <product-card product=product onAdd=input.onAdd/>
+  </for>
+</div>

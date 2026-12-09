@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "wrangler dev --port ${PORT:-8787}"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.4.10",

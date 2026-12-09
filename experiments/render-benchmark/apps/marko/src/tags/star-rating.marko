@@ -1,0 +1,8 @@
+static const MAX_STARS = 5;
+
+<div class="rating" aria-label=`${input.rating} out of ${MAX_STARS}`>
+  <for|star| from=1 to=MAX_STARS>
+    <span class=["star", { on: star <= input.rating }]></span>
+  </for>
+  <span>(${input.reviews})</span>
+</div>

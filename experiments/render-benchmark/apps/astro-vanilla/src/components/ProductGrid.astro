@@ -1,0 +1,43 @@
+---
+import type { Product } from '../products';
+import ProductCard from './ProductCard.astro';
+
+interface Props {
+  title: string;
+  products: Product[];
+}
+
+const { title, products } = Astro.props;
+---
+
+<div class="toolbar">
+  <h1>{title}</h1>
+  <button type="button" data-testid="sort">Sort by price: low to high</button>
+</div>
+<div class="grid">
+  {products.map((product) => <ProductCard product={product} />)}
+</div>
+
+<script>
+  import { CART_ADD_EVENT } from '../scripts/cart-events';
+
+  const sortButton = document.querySelector<HTMLButtonElement>('[data-testid="sort"]')!;
+  const grid = document.querySelector<HTMLElement>('.grid')!;
+  let isAscending = false;
+
+  sortButton.addEventListener('click', () => {
+    isAscending = !isAscending;
+    const direction = isAscending ? 1 : -1;
+    const cards = [...grid.querySelectorAll<HTMLElement>('[data-testid="card"]')];
+    cards.sort((a, b) => (Number(a.dataset.price) - Number(b.dataset.price)) * direction);
+    // Appending existing nodes moves them, so this reorders the cards in place.
+    grid.append(...cards);
+    sortButton.textContent = `Sort by price: ${isAscending ? 'high to low' : 'low to high'}`;
+  });
+
+  // One listener for all cards. Disabled buttons never dispatch click events.
+  grid.addEventListener('click', (event) => {
+    const addButton = (event.target as Element).closest('button.add');
+    if (addButton) document.dispatchEvent(new Event(CART_ADD_EVENT));
+  });
+</script>

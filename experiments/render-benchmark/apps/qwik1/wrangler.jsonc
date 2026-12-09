@@ -1,0 +1,18 @@
+/**
+ * Based on the wrangler.jsonc that Qwik 1's "cloudflare-workers" adapter starter adds.
+ * https://developers.cloudflare.com/workers/wrangler/configuration/
+ */
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "render-benchmark-qwik1",
+  // Written by the cloudflare-pages Vite adapter; it re-exports the Qwik City fetch handler.
+  "main": "./dist/_worker.js",
+  "compatibility_date": "2026-11-17",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    // The Qwik City Cloudflare middleware falls back to `env.ASSETS.fetch()` for static paths,
+    // so the binding is named ASSETS (the starter's "ASSET" would leave that fallback undefined).
+    "binding": "ASSETS",
+    "directory": "./dist"
+  }
+}

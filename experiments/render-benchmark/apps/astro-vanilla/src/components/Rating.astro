@@ -1,0 +1,15 @@
+---
+interface Props {
+  rating: number;
+  reviews: number;
+}
+
+const STAR_COUNT = 5;
+const { rating, reviews } = Astro.props;
+const stars = Array.from({ length: STAR_COUNT }, (_, index) => index < rating);
+---
+
+<div class="rating" aria-label={`${rating} out of 5`}>
+  {stars.map((isOn) => <span class:list={['star', { on: isOn }]} />)}
+  <span>({reviews})</span>
+</div>

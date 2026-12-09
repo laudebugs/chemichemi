@@ -1,0 +1,11 @@
+static const CATEGORIES = ["Kitchen", "Outdoors", "Office", "Audio", "Travel", "Fitness"];
+
+<header class="site-header">
+  <a class="logo" href="/">Chemichemi Goods</a>
+  <nav class="site-nav">
+    <for|category| of=CATEGORIES>
+      <a href=`/c/${category.toLowerCase()}`>${category}</a>
+    </for>
+  </nav>
+  <button class="cart" type="button">Cart (<span data-testid="cart-count">${input.cartCount}</span>)</button>
+</header>

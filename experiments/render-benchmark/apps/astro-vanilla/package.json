@@ -1,0 +1,14 @@
+{
+  "name": "astro-vanilla",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "astro build",
+    "preview": "wrangler dev --port ${PORT:-8787}"
+  },
+  "dependencies": {
+    "@astrojs/cloudflare": "^14.4.10",
+    "astro": "^7.4.14",
+    "wrangler": "^4.172.1"
+  }
+}

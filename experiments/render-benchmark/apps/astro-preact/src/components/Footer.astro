@@ -1,0 +1,23 @@
+---
+const columns = [
+  { heading: 'Shop', links: ['New arrivals', 'Best sellers', 'Gift cards', 'Sale', 'All products'] },
+  { heading: 'Help', links: ['Shipping', 'Returns', 'Order status', 'Contact us', 'FAQ'] },
+  { heading: 'Company', links: ['About us', 'Careers', 'Press', 'Sustainability', 'Stores'] },
+  { heading: 'Legal', links: ['Terms of service', 'Privacy', 'Cookies', 'Accessibility', 'Imprint'] },
+];
+---
+
+<footer class="site-footer">
+  {
+    columns.map(({ heading, links }) => (
+      <div>
+        <h3>{heading}</h3>
+        <ul>
+          {links.map((label) => (
+            <li><a href="#">{label}</a></li>
+          ))}
+        </ul>
+      </div>
+    ))
+  }
+</footer>

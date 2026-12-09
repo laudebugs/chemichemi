@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "marko-run",
     "build": "marko-run build",
-    "preview": "marko-run preview"
+    "preview": "marko-run preview --port ${PORT:-8787}"
   },
   "dependencies": {
     "@marko/run": "^0.11.21",

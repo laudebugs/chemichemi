@@ -1,0 +1,23 @@
+---
+const categories = ['Kitchen', 'Outdoors', 'Office', 'Audio', 'Travel', 'Fitness'];
+---
+
+<header class="site-header">
+  <a class="logo" href="/">Chemichemi Goods</a>
+  <nav class="site-nav">
+    {categories.map((category) => <a href={`/c/${category.toLowerCase()}`}>{category}</a>)}
+  </nav>
+  <button class="cart" type="button">Cart (<span data-testid="cart-count">0</span>)</button>
+</header>
+
+<script>
+  import { CART_ADD_EVENT } from '../scripts/cart-events';
+
+  const countElement = document.querySelector('[data-testid="cart-count"]')!;
+  let count = 0;
+
+  document.addEventListener(CART_ADD_EVENT, () => {
+    count += 1;
+    countElement.textContent = String(count);
+  });
+</script>

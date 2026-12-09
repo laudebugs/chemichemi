@@ -1,0 +1,26 @@
+static const formatPrice = (cents) => "$" + (cents / 100).toFixed(2);
+
+<const/{ product }=input>
+
+<article class="card" data-testid="card" data-price=product.priceCents>
+  <div class="thumb"></div>
+  <span class="category">${product.category}</span>
+  <h2>${product.name}</h2>
+  <star-rating rating=product.rating reviews=product.reviews/>
+  <span class="price">${formatPrice(product.priceCents)}</span>
+  <p class="description">${product.description}</p>
+  <ul class="tags">
+    <for|tag| of=product.tags>
+      <li>${tag}</li>
+    </for>
+  </ul>
+  <button
+    class="add"
+    type="button"
+    data-testid=`add-${product.id}`
+    disabled=!product.inStock
+    onClick() { input.onAdd() }
+  >
+    ${product.inStock ? "Add to cart" : "Out of stock"}
+  </button>
+</article>
