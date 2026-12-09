@@ -665,6 +665,8 @@ Also not researched: Leptos and Dioxus, PartyKit, HonoX internals, Fresh and Mar
 
 ## Run nine experiments first, because no published measurement exists
 
+A local version of experiment 1 ran on 9 December 2026 for Astro, Marko and Qwik. Its method, results and limits are in [experiments/render-benchmark](../../../experiments/render-benchmark/README.md). The deployed run is still open.
+
 Each experiment answers a question that decides part of the design. Run them on deployed Workers, and read CPU time from Workers analytics, because in-Worker clocks do not advance.
 
 | # | Experiment | Measure | Decides |

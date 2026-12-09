@@ -1,0 +1,56 @@
+{
+  "app": "qwik1",
+  "measuredAt": "2026-12-09T12:06:28.878Z",
+  "workerdProcesses": 2,
+  "html": {
+    "bytes": 111816,
+    "gzipBytes": 17070,
+    "brotliBytes": 11417,
+    "inlineScriptBytes": 45220
+  },
+  "load": [
+    {
+      "concurrency": 1,
+      "requests": 1189,
+      "requestsPerSecond": 59.4,
+      "workerdCpuMsPerRequest": 17.098,
+      "firstByteMsP50": 15.5,
+      "firstByteMsP99": 28.96,
+      "totalMsP50": 16.11,
+      "totalMsP99": 30.97,
+      "bodyChunksP50": 8
+    },
+    {
+      "concurrency": 8,
+      "requests": 1605,
+      "requestsPerSecond": 80,
+      "workerdCpuMsPerRequest": 14.953,
+      "firstByteMsP50": 95.15,
+      "firstByteMsP99": 140.19,
+      "totalMsP50": 98.15,
+      "totalMsP99": 145.44,
+      "bodyChunksP50": 8
+    }
+  ],
+  "browser": {
+    "scriptsAtLoad": {
+      "files": 11,
+      "bytes": 79719,
+      "brotliBytes": 26056
+    },
+    "scriptsAddedByFirstClick": {
+      "files": 0,
+      "bytes": 0,
+      "brotliBytes": 0
+    },
+    "scriptsAddedBySort": {
+      "files": 0,
+      "bytes": 0,
+      "brotliBytes": 0
+    },
+    "cpuThrottle": 4,
+    "blockingMsAtLoadMedian": 59,
+    "blockingMsTotalMedian": 74,
+    "firstClickToUpdateMsMedian": 36.1
+  }
+}

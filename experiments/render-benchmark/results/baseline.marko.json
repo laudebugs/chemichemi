@@ -1,0 +1,36 @@
+{
+  "app": "baseline.marko",
+  "measuredAt": "2026-12-09T12:12:30.214Z",
+  "workerdProcesses": 2,
+  "html": {
+    "bytes": 80654,
+    "gzipBytes": 13170,
+    "brotliBytes": 8893,
+    "inlineScriptBytes": 21019
+  },
+  "load": [
+    {
+      "concurrency": 1,
+      "requests": 3494,
+      "requestsPerSecond": 174.7,
+      "workerdCpuMsPerRequest": 5.206,
+      "firstByteMsP50": 4.83,
+      "firstByteMsP99": 14.66,
+      "totalMsP50": 5.15,
+      "totalMsP99": 18.17,
+      "bodyChunksP50": 5
+    },
+    {
+      "concurrency": 8,
+      "requests": 6429,
+      "requestsPerSecond": 321.3,
+      "workerdCpuMsPerRequest": 4.391,
+      "firstByteMsP50": 22.13,
+      "firstByteMsP99": 53.18,
+      "totalMsP50": 23.42,
+      "totalMsP99": 55.41,
+      "bodyChunksP50": 5
+    }
+  ],
+  "browser": null
+}

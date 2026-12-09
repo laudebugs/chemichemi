@@ -1,0 +1,56 @@
+{
+  "app": "astro-preact",
+  "measuredAt": "2026-12-09T12:02:07.172Z",
+  "workerdProcesses": 2,
+  "html": {
+    "bytes": 78364,
+    "gzipBytes": 8541,
+    "brotliBytes": 6758,
+    "inlineScriptBytes": 5052
+  },
+  "load": [
+    {
+      "concurrency": 1,
+      "requests": 1897,
+      "requestsPerSecond": 94.8,
+      "workerdCpuMsPerRequest": 10.316,
+      "firstByteMsP50": 9.35,
+      "firstByteMsP99": 20.84,
+      "totalMsP50": 9.71,
+      "totalMsP99": 21.72,
+      "bodyChunksP50": 5
+    },
+    {
+      "concurrency": 8,
+      "requests": 3357,
+      "requestsPerSecond": 167.6,
+      "workerdCpuMsPerRequest": 8.275,
+      "firstByteMsP50": 47.04,
+      "firstByteMsP99": 82.59,
+      "totalMsP50": 48.2,
+      "totalMsP99": 87.1,
+      "bodyChunksP50": 5
+    }
+  ],
+  "browser": {
+    "scriptsAtLoad": {
+      "files": 6,
+      "bytes": 20160,
+      "brotliBytes": 8468
+    },
+    "scriptsAddedByFirstClick": {
+      "files": 0,
+      "bytes": 0,
+      "brotliBytes": 0
+    },
+    "scriptsAddedBySort": {
+      "files": 0,
+      "bytes": 0,
+      "brotliBytes": 0
+    },
+    "cpuThrottle": 4,
+    "blockingMsAtLoadMedian": 22,
+    "blockingMsTotalMedian": 24,
+    "firstClickToUpdateMsMedian": 8.8
+  }
+}

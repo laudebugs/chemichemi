@@ -1,0 +1,36 @@
+{
+  "app": "qwik.repeat",
+  "measuredAt": "2026-12-09T12:10:16.804Z",
+  "workerdProcesses": 2,
+  "html": {
+    "bytes": 148349,
+    "gzipBytes": 23443,
+    "brotliBytes": 13783,
+    "inlineScriptBytes": 92548
+  },
+  "load": [
+    {
+      "concurrency": 1,
+      "requests": 880,
+      "requestsPerSecond": 44,
+      "workerdCpuMsPerRequest": 27.261,
+      "firstByteMsP50": 20.05,
+      "firstByteMsP99": 37.93,
+      "totalMsP50": 21.01,
+      "totalMsP99": 41.02,
+      "bodyChunksP50": 12
+    },
+    {
+      "concurrency": 8,
+      "requests": 1017,
+      "requestsPerSecond": 50.5,
+      "workerdCpuMsPerRequest": 25.969,
+      "firstByteMsP50": 146.44,
+      "firstByteMsP99": 367.9,
+      "totalMsP50": 151.63,
+      "totalMsP99": 371.13,
+      "bodyChunksP50": 12
+    }
+  ],
+  "browser": null
+}

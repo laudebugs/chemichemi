@@ -1,0 +1,36 @@
+{
+  "app": "marko.repeat",
+  "measuredAt": "2026-12-09T12:05:35.327Z",
+  "workerdProcesses": 2,
+  "html": {
+    "bytes": 80654,
+    "gzipBytes": 13170,
+    "brotliBytes": 8893,
+    "inlineScriptBytes": 21019
+  },
+  "load": [
+    {
+      "concurrency": 1,
+      "requests": 2258,
+      "requestsPerSecond": 112.9,
+      "workerdCpuMsPerRequest": 8.671,
+      "firstByteMsP50": 7.68,
+      "firstByteMsP99": 18.1,
+      "totalMsP50": 8.04,
+      "totalMsP99": 20.63,
+      "bodyChunksP50": 5
+    },
+    {
+      "concurrency": 8,
+      "requests": 3865,
+      "requestsPerSecond": 193,
+      "workerdCpuMsPerRequest": 7.113,
+      "firstByteMsP50": 39.62,
+      "firstByteMsP99": 71.97,
+      "totalMsP50": 40.94,
+      "totalMsP99": 75.4,
+      "bodyChunksP50": 5
+    }
+  ],
+  "browser": null
+}

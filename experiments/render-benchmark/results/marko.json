@@ -1,0 +1,56 @@
+{
+  "app": "marko",
+  "measuredAt": "2026-12-09T12:04:16.390Z",
+  "workerdProcesses": 2,
+  "html": {
+    "bytes": 80654,
+    "gzipBytes": 13170,
+    "brotliBytes": 8860,
+    "inlineScriptBytes": 21019
+  },
+  "load": [
+    {
+      "concurrency": 1,
+      "requests": 2157,
+      "requestsPerSecond": 107.8,
+      "workerdCpuMsPerRequest": 8.711,
+      "firstByteMsP50": 7.93,
+      "firstByteMsP99": 20.82,
+      "totalMsP50": 8.36,
+      "totalMsP99": 24.21,
+      "bodyChunksP50": 5
+    },
+    {
+      "concurrency": 8,
+      "requests": 3770,
+      "requestsPerSecond": 188.3,
+      "workerdCpuMsPerRequest": 7.109,
+      "firstByteMsP50": 41.3,
+      "firstByteMsP99": 70.95,
+      "totalMsP50": 42.72,
+      "totalMsP99": 72.95,
+      "bodyChunksP50": 5
+    }
+  ],
+  "browser": {
+    "scriptsAtLoad": {
+      "files": 1,
+      "bytes": 9054,
+      "brotliBytes": 4116
+    },
+    "scriptsAddedByFirstClick": {
+      "files": 0,
+      "bytes": 0,
+      "brotliBytes": 0
+    },
+    "scriptsAddedBySort": {
+      "files": 0,
+      "bytes": 0,
+      "brotliBytes": 0
+    },
+    "cpuThrottle": 4,
+    "blockingMsAtLoadMedian": 86,
+    "blockingMsTotalMedian": 92,
+    "firstClickToUpdateMsMedian": 4.7
+  }
+}

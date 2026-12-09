@@ -1,0 +1,36 @@
+{
+  "app": "astro-preact.repeat",
+  "measuredAt": "2026-12-09T12:03:24.931Z",
+  "workerdProcesses": 2,
+  "html": {
+    "bytes": 78364,
+    "gzipBytes": 8541,
+    "brotliBytes": 6758,
+    "inlineScriptBytes": 5052
+  },
+  "load": [
+    {
+      "concurrency": 1,
+      "requests": 1799,
+      "requestsPerSecond": 89.9,
+      "workerdCpuMsPerRequest": 10.678,
+      "firstByteMsP50": 9.92,
+      "firstByteMsP99": 22.4,
+      "totalMsP50": 10.35,
+      "totalMsP99": 23.14,
+      "bodyChunksP50": 5
+    },
+    {
+      "concurrency": 8,
+      "requests": 3219,
+      "requestsPerSecond": 160.6,
+      "workerdCpuMsPerRequest": 8.478,
+      "firstByteMsP50": 48.78,
+      "firstByteMsP99": 81.11,
+      "totalMsP50": 50.02,
+      "totalMsP99": 82.92,
+      "bodyChunksP50": 5
+    }
+  ],
+  "browser": null
+}

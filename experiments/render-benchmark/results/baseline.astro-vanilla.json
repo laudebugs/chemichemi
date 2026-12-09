@@ -1,0 +1,36 @@
+{
+  "app": "baseline.astro-vanilla",
+  "measuredAt": "2026-12-09T12:11:01.223Z",
+  "workerdProcesses": 2,
+  "html": {
+    "bytes": 44266,
+    "gzipBytes": 4335,
+    "brotliBytes": 3285,
+    "inlineScriptBytes": 0
+  },
+  "load": [
+    {
+      "concurrency": 1,
+      "requests": 4620,
+      "requestsPerSecond": 230.9,
+      "workerdCpuMsPerRequest": 4.115,
+      "firstByteMsP50": 3.69,
+      "firstByteMsP99": 11.11,
+      "totalMsP50": 3.87,
+      "totalMsP99": 12.02,
+      "bodyChunksP50": 3
+    },
+    {
+      "concurrency": 8,
+      "requests": 9835,
+      "requestsPerSecond": 491.5,
+      "workerdCpuMsPerRequest": 3.098,
+      "firstByteMsP50": 13.99,
+      "firstByteMsP99": 46.57,
+      "totalMsP50": 14.65,
+      "totalMsP99": 47.48,
+      "bodyChunksP50": 3
+    }
+  ],
+  "browser": null
+}
