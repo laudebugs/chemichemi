@@ -1,0 +1,12 @@
+# Build output and local tool state of the benchmark apps
+node_modules/
+dist/
+build/
+server/
+.astro/
+.wrangler/
+.marko-run/
+.vite/
+tmp/
+apps/baseline/src/page.js
+apps/baseline/page.html

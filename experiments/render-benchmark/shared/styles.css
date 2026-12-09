@@ -1,0 +1,30 @@
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,sans-serif;color:#1c1d21;background:#f6f5f2}
+a{color:inherit}
+.site-header{display:flex;align-items:center;gap:24px;padding:16px 32px;background:#fff;border-bottom:1px solid #e3e1db;position:sticky;top:0}
+.logo{font-weight:700;font-size:20px;text-decoration:none}
+.site-nav{display:flex;gap:16px;flex:1}
+.site-nav a{text-decoration:none;color:#55575e}
+.cart{border:1px solid #1c1d21;border-radius:999px;padding:6px 14px;background:#fff;font:inherit}
+.breadcrumb{padding:16px 32px 0;color:#55575e;font-size:14px}
+.breadcrumb ol{display:flex;gap:8px;list-style:none;margin:0;padding:0}
+main{padding:0 32px 48px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;margin:8px 0 24px}
+.toolbar button{border:1px solid #c9c6bd;border-radius:6px;padding:8px 14px;background:#fff;font:inherit}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+.card{display:flex;flex-direction:column;gap:8px;padding:16px;background:#fff;border:1px solid #e3e1db;border-radius:10px}
+.thumb{aspect-ratio:4/3;border-radius:6px;background:linear-gradient(135deg,#dcd8cc,#f0ede4)}
+.card h2{margin:0;font-size:17px}
+.category{color:#55575e;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.rating{display:flex;gap:2px;align-items:center;font-size:13px;color:#55575e}
+.star{width:12px;height:12px;border-radius:50%;background:#d8d5cc}
+.star.on{background:#c8862a}
+.price{font-weight:700;font-size:18px}
+.description{margin:0;color:#3d3f45;font-size:14px}
+.tags{display:flex;gap:6px;list-style:none;margin:0;padding:0}
+.tags li{font-size:12px;padding:2px 8px;border-radius:999px;background:#eeece5}
+.add{margin-top:auto;border:0;border-radius:6px;padding:10px;background:#1c1d21;color:#fff;font:inherit}
+.add:disabled{background:#b9b6ad}
+.site-footer{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding:32px;background:#1c1d21;color:#d8d5cc}
+.site-footer h3{margin:0 0 8px;font-size:14px;color:#fff}
+.site-footer ul{list-style:none;margin:0;padding:0;font-size:14px}

@@ -1,0 +1,902 @@
+[
+  {
+    "id": 1,
+    "name": "Insulated Desk Lamp",
+    "category": "Outdoors",
+    "priceCents": 24755,
+    "rating": 3,
+    "reviews": 694,
+    "tags": [
+      "sale",
+      "eco",
+      "bestseller"
+    ],
+    "description": "Designed in small batches by an independent studio. Works with the accessories you already own.",
+    "inStock": true
+  },
+  {
+    "id": 2,
+    "name": "Featherlight Thermos",
+    "category": "Audio",
+    "priceCents": 7315,
+    "rating": 2,
+    "reviews": 0,
+    "tags": [
+      "gift",
+      "eco",
+      "eco"
+    ],
+    "description": "Ships in recycled packaging with a two-year warranty. Built for daily use and tested for years of wear.",
+    "inStock": true
+  },
+  {
+    "id": 3,
+    "name": "Foldable Kettle",
+    "category": "Office",
+    "priceCents": 3361,
+    "rating": 5,
+    "reviews": 549,
+    "tags": [
+      "new",
+      "gift",
+      "sale"
+    ],
+    "description": "Designed in small batches by an independent studio. Ships in recycled packaging with a two-year warranty.",
+    "inStock": true
+  },
+  {
+    "id": 4,
+    "name": "Rugged Tripod",
+    "category": "Outdoors",
+    "priceCents": 12684,
+    "rating": 1,
+    "reviews": 151,
+    "tags": [
+      "bestseller",
+      "sale",
+      "gift"
+    ],
+    "description": "Ships in recycled packaging with a two-year warranty. Works with the accessories you already own.",
+    "inStock": true
+  },
+  {
+    "id": 5,
+    "name": "Classic Yoga Mat",
+    "category": "Fitness",
+    "priceCents": 15614,
+    "rating": 5,
+    "reviews": 659,
+    "tags": [
+      "refurbished",
+      "gift",
+      "limited"
+    ],
+    "description": "Designed in small batches by an independent studio. Designed in small batches by an independent studio.",
+    "inStock": true
+  },
+  {
+    "id": 6,
+    "name": "Featherlight Backpack",
+    "category": "Office",
+    "priceCents": 4297,
+    "rating": 4,
+    "reviews": 317,
+    "tags": [
+      "refurbished",
+      "refurbished",
+      "handmade"
+    ],
+    "description": "Built for daily use and tested for years of wear. Ships in recycled packaging with a two-year warranty.",
+    "inStock": false
+  },
+  {
+    "id": 7,
+    "name": "Everyday Camp Stove",
+    "category": "Outdoors",
+    "priceCents": 13610,
+    "rating": 1,
+    "reviews": 94,
+    "tags": [
+      "gift",
+      "refurbished",
+      "eco"
+    ],
+    "description": "Ships in recycled packaging with a two-year warranty. Weighs less than the model it replaces and packs flat.",
+    "inStock": true
+  },
+  {
+    "id": 8,
+    "name": "Rugged Speaker",
+    "category": "Outdoors",
+    "priceCents": 23853,
+    "rating": 4,
+    "reviews": 169,
+    "tags": [
+      "refurbished",
+      "bestseller",
+      "sale"
+    ],
+    "description": "Weighs less than the model it replaces and packs flat. Designed in small batches by an independent studio.",
+    "inStock": true
+  },
+  {
+    "id": 9,
+    "name": "Featherlight Backpack",
+    "category": "Office",
+    "priceCents": 21340,
+    "rating": 2,
+    "reviews": 810,
+    "tags": [
+      "gift",
+      "limited",
+      "limited"
+    ],
+    "description": "Weighs less than the model it replaces and packs flat. Weighs less than the model it replaces and packs flat.",
+    "inStock": true
+  },
+  {
+    "id": 10,
+    "name": "Heavy-duty Notebook",
+    "category": "Audio",
+    "priceCents": 5015,
+    "rating": 4,
+    "reviews": 461,
+    "tags": [
+      "new",
+      "handmade",
+      "handmade"
+    ],
+    "description": "Designed in small batches by an independent studio. Built for daily use and tested for years of wear.",
+    "inStock": true
+  },
+  {
+    "id": 11,
+    "name": "Heavy-duty Desk Lamp",
+    "category": "Office",
+    "priceCents": 21210,
+    "rating": 4,
+    "reviews": 339,
+    "tags": [
+      "new",
+      "new",
+      "bestseller"
+    ],
+    "description": "Designed in small batches by an independent studio. Weighs less than the model it replaces and packs flat.",
+    "inStock": true
+  },
+  {
+    "id": 12,
+    "name": "Modular Desk Lamp",
+    "category": "Audio",
+    "priceCents": 2681,
+    "rating": 2,
+    "reviews": 696,
+    "tags": [
+      "new",
+      "eco",
+      "gift"
+    ],
+    "description": "Ships in recycled packaging with a two-year warranty. Weighs less than the model it replaces and packs flat.",
+    "inStock": true
+  },
+  {
+    "id": 13,
+    "name": "Rugged Notebook",
+    "category": "Fitness",
+    "priceCents": 10048,
+    "rating": 1,
+    "reviews": 292,
+    "tags": [
+      "sale",
+      "bestseller",
+      "new"
+    ],
+    "description": "Works with the accessories you already own. Weighs less than the model it replaces and packs flat.",
+    "inStock": true
+  },
+  {
+    "id": 14,
+    "name": "Foldable Headphones",
+    "category": "Outdoors",
+    "priceCents": 15745,
+    "rating": 2,
+    "reviews": 6,
+    "tags": [
+      "gift",
+      "limited",
+      "new"
+    ],
+    "description": "Works with the accessories you already own. Works with the accessories you already own.",
+    "inStock": true
+  },
+  {
+    "id": 15,
+    "name": "Foldable Headphones",
+    "category": "Kitchen",
+    "priceCents": 8630,
+    "rating": 5,
+    "reviews": 59,
+    "tags": [
+      "sale",
+      "sale",
+      "bestseller"
+    ],
+    "description": "Designed in small batches by an independent studio. Weighs less than the model it replaces and packs flat.",
+    "inStock": true
+  },
+  {
+    "id": 16,
+    "name": "Foldable Camp Stove",
+    "category": "Travel",
+    "priceCents": 3364,
+    "rating": 1,
+    "reviews": 335,
+    "tags": [
+      "gift",
+      "gift",
+      "new"
+    ],
+    "description": "Ships in recycled packaging with a two-year warranty. Works with the accessories you already own.",
+    "inStock": true
+  },
+  {
+    "id": 17,
+    "name": "Modular Notebook",
+    "category": "Office",
+    "priceCents": 24688,
+    "rating": 3,
+    "reviews": 24,
+    "tags": [
+      "bestseller",
+      "refurbished",
+      "eco"
+    ],
+    "description": "Weighs less than the model it replaces and packs flat. Works with the accessories you already own.",
+    "inStock": false
+  },
+  {
+    "id": 18,
+    "name": "Everyday Headphones",
+    "category": "Kitchen",
+    "priceCents": 22724,
+    "rating": 3,
+    "reviews": 227,
+    "tags": [
+      "sale",
+      "limited",
+      "new"
+    ],
+    "description": "Built for daily use and tested for years of wear. Designed in small batches by an independent studio.",
+    "inStock": true
+  },
+  {
+    "id": 19,
+    "name": "Rugged Keyboard",
+    "category": "Outdoors",
+    "priceCents": 17428,
+    "rating": 4,
+    "reviews": 783,
+    "tags": [
+      "new",
+      "limited",
+      "gift"
+    ],
+    "description": "Designed in small batches by an independent studio. Built for daily use and tested for years of wear.",
+    "inStock": true
+  },
+  {
+    "id": 20,
+    "name": "Classic Camp Stove",
+    "category": "Audio",
+    "priceCents": 8306,
+    "rating": 3,
+    "reviews": 824,
+    "tags": [
+      "gift",
+      "gift",
+      "eco"
+    ],
+    "description": "Ships in recycled packaging with a two-year warranty. Designed in small batches by an independent studio.",
+    "inStock": true
+  },
+  {
+    "id": 21,
+    "name": "Foldable Keyboard",
+    "category": "Travel",
+    "priceCents": 7546,
+    "rating": 3,
+    "reviews": 165,
+    "tags": [
+      "sale",
+      "bestseller",
+      "bestseller"
+    ],
+    "description": "Weighs less than the model it replaces and packs flat. Works with the accessories you already own.",
+    "inStock": true
+  },
+  {
+    "id": 22,
+    "name": "Featherlight Headphones",
+    "category": "Outdoors",
+    "priceCents": 8651,
+    "rating": 5,
+    "reviews": 669,
+    "tags": [
+      "sale",
+      "new",
+      "new"
+    ],
+    "description": "Built for daily use and tested for years of wear. Weighs less than the model it replaces and packs flat.",
+    "inStock": true
+  },
+  {
+    "id": 23,
+    "name": "Compact Notebook",
+    "category": "Travel",
+    "priceCents": 20743,
+    "rating": 4,
+    "reviews": 666,
+    "tags": [
+      "sale",
+      "bestseller",
+      "bestseller"
+    ],
+    "description": "Built for daily use and tested for years of wear. Weighs less than the model it replaces and packs flat.",
+    "inStock": false
+  },
+  {
+    "id": 24,
+    "name": "Heavy-duty Tripod",
+    "category": "Office",
+    "priceCents": 16625,
+    "rating": 4,
+    "reviews": 10,
+    "tags": [
+      "eco",
+      "sale",
+      "new"
+    ],
+    "description": "Weighs less than the model it replaces and packs flat. Works with the accessories you already own.",
+    "inStock": true
+  },
+  {
+    "id": 25,
+    "name": "Rugged Keyboard",
+    "category": "Audio",
+    "priceCents": 8744,
+    "rating": 3,
+    "reviews": 284,
+    "tags": [
+      "handmade",
+      "handmade",
+      "gift"
+    ],
+    "description": "Ships in recycled packaging with a two-year warranty. Weighs less than the model it replaces and packs flat.",
+    "inStock": false
+  },
+  {
+    "id": 26,
+    "name": "Rugged Tripod",
+    "category": "Fitness",
+    "priceCents": 17185,
+    "rating": 1,
+    "reviews": 219,
+    "tags": [
+      "sale",
+      "sale",
+      "eco"
+    ],
+    "description": "Built for daily use and tested for years of wear. Ships in recycled packaging with a two-year warranty.",
+    "inStock": true
+  },
+  {
+    "id": 27,
+    "name": "Featherlight Kettle",
+    "category": "Travel",
+    "priceCents": 11805,
+    "rating": 1,
+    "reviews": 61,
+    "tags": [
+      "refurbished",
+      "new",
+      "new"
+    ],
+    "description": "Weighs less than the model it replaces and packs flat. Built for daily use and tested for years of wear.",
+    "inStock": true
+  },
+  {
+    "id": 28,
+    "name": "Heavy-duty Camp Stove",
+    "category": "Office",
+    "priceCents": 12646,
+    "rating": 1,
+    "reviews": 111,
+    "tags": [
+      "gift",
+      "gift",
+      "limited"
+    ],
+    "description": "Built for daily use and tested for years of wear. Built for daily use and tested for years of wear.",
+    "inStock": true
+  },
+  {
+    "id": 29,
+    "name": "Compact Thermos",
+    "category": "Fitness",
+    "priceCents": 10740,
+    "rating": 1,
+    "reviews": 431,
+    "tags": [
+      "limited",
+      "handmade",
+      "refurbished"
+    ],
+    "description": "Ships in recycled packaging with a two-year warranty. Designed in small batches by an independent studio.",
+    "inStock": true
+  },
+  {
+    "id": 30,
+    "name": "Foldable Speaker",
+    "category": "Fitness",
+    "priceCents": 1446,
+    "rating": 4,
+    "reviews": 871,
+    "tags": [
+      "refurbished",
+      "eco",
+      "new"
+    ],
+    "description": "Built for daily use and tested for years of wear. Designed in small batches by an independent studio.",
+    "inStock": true
+  },
+  {
+    "id": 31,
+    "name": "Compact Speaker",
+    "category": "Kitchen",
+    "priceCents": 20427,
+    "rating": 5,
+    "reviews": 779,
+    "tags": [
+      "bestseller",
+      "refurbished",
+      "sale"
+    ],
+    "description": "Built for daily use and tested for years of wear. Built for daily use and tested for years of wear.",
+    "inStock": true
+  },
+  {
+    "id": 32,
+    "name": "Featherlight Desk Lamp",
+    "category": "Kitchen",
+    "priceCents": 6409,
+    "rating": 4,
+    "reviews": 689,
+    "tags": [
+      "gift",
+      "refurbished",
+      "limited"
+    ],
+    "description": "Ships in recycled packaging with a two-year warranty. Weighs less than the model it replaces and packs flat.",
+    "inStock": true
+  },
+  {
+    "id": 33,
+    "name": "Featherlight Headphones",
+    "category": "Fitness",
+    "priceCents": 16829,
+    "rating": 2,
+    "reviews": 401,
+    "tags": [
+      "limited",
+      "sale",
+      "handmade"
+    ],
+    "description": "Works with the accessories you already own. Works with the accessories you already own.",
+    "inStock": true
+  },
+  {
+    "id": 34,
+    "name": "Everyday Yoga Mat",
+    "category": "Fitness",
+    "priceCents": 8515,
+    "rating": 3,
+    "reviews": 698,
+    "tags": [
+      "handmade",
+      "limited",
+      "refurbished"
+    ],
+    "description": "Weighs less than the model it replaces and packs flat. Designed in small batches by an independent studio.",
+    "inStock": false
+  },
+  {
+    "id": 35,
+    "name": "Featherlight Backpack",
+    "category": "Office",
+    "priceCents": 9508,
+    "rating": 1,
+    "reviews": 869,
+    "tags": [
+      "sale",
+      "handmade",
+      "gift"
+    ],
+    "description": "Designed in small batches by an independent studio. Ships in recycled packaging with a two-year warranty.",
+    "inStock": false
+  },
+  {
+    "id": 36,
+    "name": "Rugged Kettle",
+    "category": "Outdoors",
+    "priceCents": 2162,
+    "rating": 1,
+    "reviews": 620,
+    "tags": [
+      "refurbished",
+      "limited",
+      "refurbished"
+    ],
+    "description": "Ships in recycled packaging with a two-year warranty. Designed in small batches by an independent studio.",
+    "inStock": false
+  },
+  {
+    "id": 37,
+    "name": "Insulated Water Bottle",
+    "category": "Kitchen",
+    "priceCents": 19641,
+    "rating": 3,
+    "reviews": 808,
+    "tags": [
+      "handmade",
+      "new",
+      "new"
+    ],
+    "description": "Ships in recycled packaging with a two-year warranty. Ships in recycled packaging with a two-year warranty.",
+    "inStock": true
+  },
+  {
+    "id": 38,
+    "name": "Wireless Notebook",
+    "category": "Travel",
+    "priceCents": 3935,
+    "rating": 5,
+    "reviews": 319,
+    "tags": [
+      "refurbished",
+      "gift",
+      "sale"
+    ],
+    "description": "Works with the accessories you already own. Ships in recycled packaging with a two-year warranty.",
+    "inStock": true
+  },
+  {
+    "id": 39,
+    "name": "Modular Tripod",
+    "category": "Outdoors",
+    "priceCents": 11534,
+    "rating": 2,
+    "reviews": 176,
+    "tags": [
+      "bestseller",
+      "gift",
+      "limited"
+    ],
+    "description": "Designed in small batches by an independent studio. Works with the accessories you already own.",
+    "inStock": true
+  },
+  {
+    "id": 40,
+    "name": "Wireless Yoga Mat",
+    "category": "Fitness",
+    "priceCents": 14866,
+    "rating": 5,
+    "reviews": 58,
+    "tags": [
+      "bestseller",
+      "new",
+      "gift"
+    ],
+    "description": "Designed in small batches by an independent studio. Built for daily use and tested for years of wear.",
+    "inStock": true
+  },
+  {
+    "id": 41,
+    "name": "Heavy-duty Yoga Mat",
+    "category": "Travel",
+    "priceCents": 17640,
+    "rating": 4,
+    "reviews": 550,
+    "tags": [
+      "limited",
+      "refurbished",
+      "gift"
+    ],
+    "description": "Weighs less than the model it replaces and packs flat. Ships in recycled packaging with a two-year warranty.",
+    "inStock": true
+  },
+  {
+    "id": 42,
+    "name": "Foldable Camp Stove",
+    "category": "Office",
+    "priceCents": 8208,
+    "rating": 5,
+    "reviews": 366,
+    "tags": [
+      "gift",
+      "bestseller",
+      "gift"
+    ],
+    "description": "Ships in recycled packaging with a two-year warranty. Ships in recycled packaging with a two-year warranty.",
+    "inStock": false
+  },
+  {
+    "id": 43,
+    "name": "Rugged Notebook",
+    "category": "Fitness",
+    "priceCents": 1076,
+    "rating": 3,
+    "reviews": 518,
+    "tags": [
+      "gift",
+      "bestseller",
+      "new"
+    ],
+    "description": "Ships in recycled packaging with a two-year warranty. Built for daily use and tested for years of wear.",
+    "inStock": true
+  },
+  {
+    "id": 44,
+    "name": "Everyday Thermos",
+    "category": "Fitness",
+    "priceCents": 14692,
+    "rating": 5,
+    "reviews": 607,
+    "tags": [
+      "limited",
+      "new",
+      "bestseller"
+    ],
+    "description": "Ships in recycled packaging with a two-year warranty. Built for daily use and tested for years of wear.",
+    "inStock": true
+  },
+  {
+    "id": 45,
+    "name": "Rugged Keyboard",
+    "category": "Travel",
+    "priceCents": 7631,
+    "rating": 4,
+    "reviews": 579,
+    "tags": [
+      "limited",
+      "sale",
+      "bestseller"
+    ],
+    "description": "Built for daily use and tested for years of wear. Weighs less than the model it replaces and packs flat.",
+    "inStock": true
+  },
+  {
+    "id": 46,
+    "name": "Heavy-duty Camp Stove",
+    "category": "Kitchen",
+    "priceCents": 17299,
+    "rating": 3,
+    "reviews": 758,
+    "tags": [
+      "new",
+      "bestseller",
+      "eco"
+    ],
+    "description": "Ships in recycled packaging with a two-year warranty. Designed in small batches by an independent studio.",
+    "inStock": true
+  },
+  {
+    "id": 47,
+    "name": "Heavy-duty Thermos",
+    "category": "Travel",
+    "priceCents": 7291,
+    "rating": 4,
+    "reviews": 449,
+    "tags": [
+      "sale",
+      "sale",
+      "eco"
+    ],
+    "description": "Designed in small batches by an independent studio. Built for daily use and tested for years of wear.",
+    "inStock": true
+  },
+  {
+    "id": 48,
+    "name": "Heavy-duty Headphones",
+    "category": "Travel",
+    "priceCents": 15521,
+    "rating": 2,
+    "reviews": 90,
+    "tags": [
+      "sale",
+      "limited",
+      "gift"
+    ],
+    "description": "Designed in small batches by an independent studio. Designed in small batches by an independent studio.",
+    "inStock": true
+  },
+  {
+    "id": 49,
+    "name": "Heavy-duty Water Bottle",
+    "category": "Audio",
+    "priceCents": 1249,
+    "rating": 4,
+    "reviews": 470,
+    "tags": [
+      "eco",
+      "bestseller",
+      "refurbished"
+    ],
+    "description": "Ships in recycled packaging with a two-year warranty. Weighs less than the model it replaces and packs flat.",
+    "inStock": true
+  },
+  {
+    "id": 50,
+    "name": "Compact Camp Stove",
+    "category": "Kitchen",
+    "priceCents": 19132,
+    "rating": 2,
+    "reviews": 862,
+    "tags": [
+      "gift",
+      "gift",
+      "refurbished"
+    ],
+    "description": "Designed in small batches by an independent studio. Works with the accessories you already own.",
+    "inStock": true
+  },
+  {
+    "id": 51,
+    "name": "Everyday Desk Lamp",
+    "category": "Travel",
+    "priceCents": 10423,
+    "rating": 4,
+    "reviews": 831,
+    "tags": [
+      "handmade",
+      "eco",
+      "new"
+    ],
+    "description": "Weighs less than the model it replaces and packs flat. Built for daily use and tested for years of wear.",
+    "inStock": false
+  },
+  {
+    "id": 52,
+    "name": "Everyday Camp Stove",
+    "category": "Kitchen",
+    "priceCents": 19447,
+    "rating": 2,
+    "reviews": 815,
+    "tags": [
+      "refurbished",
+      "sale",
+      "handmade"
+    ],
+    "description": "Works with the accessories you already own. Designed in small batches by an independent studio.",
+    "inStock": true
+  },
+  {
+    "id": 53,
+    "name": "Featherlight Yoga Mat",
+    "category": "Outdoors",
+    "priceCents": 17469,
+    "rating": 3,
+    "reviews": 390,
+    "tags": [
+      "handmade",
+      "gift",
+      "sale"
+    ],
+    "description": "Designed in small batches by an independent studio. Ships in recycled packaging with a two-year warranty.",
+    "inStock": true
+  },
+  {
+    "id": 54,
+    "name": "Classic Camp Stove",
+    "category": "Travel",
+    "priceCents": 10093,
+    "rating": 1,
+    "reviews": 571,
+    "tags": [
+      "refurbished",
+      "eco",
+      "sale"
+    ],
+    "description": "Built for daily use and tested for years of wear. Weighs less than the model it replaces and packs flat.",
+    "inStock": true
+  },
+  {
+    "id": 55,
+    "name": "Everyday Keyboard",
+    "category": "Audio",
+    "priceCents": 6301,
+    "rating": 4,
+    "reviews": 503,
+    "tags": [
+      "refurbished",
+      "handmade",
+      "handmade"
+    ],
+    "description": "Ships in recycled packaging with a two-year warranty. Designed in small batches by an independent studio.",
+    "inStock": true
+  },
+  {
+    "id": 56,
+    "name": "Featherlight Keyboard",
+    "category": "Outdoors",
+    "priceCents": 9273,
+    "rating": 1,
+    "reviews": 747,
+    "tags": [
+      "limited",
+      "limited",
+      "gift"
+    ],
+    "description": "Designed in small batches by an independent studio. Works with the accessories you already own.",
+    "inStock": true
+  },
+  {
+    "id": 57,
+    "name": "Classic Backpack",
+    "category": "Fitness",
+    "priceCents": 3101,
+    "rating": 2,
+    "reviews": 365,
+    "tags": [
+      "new",
+      "limited",
+      "bestseller"
+    ],
+    "description": "Weighs less than the model it replaces and packs flat. Built for daily use and tested for years of wear.",
+    "inStock": true
+  },
+  {
+    "id": 58,
+    "name": "Foldable Keyboard",
+    "category": "Outdoors",
+    "priceCents": 11530,
+    "rating": 5,
+    "reviews": 464,
+    "tags": [
+      "refurbished",
+      "refurbished",
+      "limited"
+    ],
+    "description": "Works with the accessories you already own. Built for daily use and tested for years of wear.",
+    "inStock": true
+  },
+  {
+    "id": 59,
+    "name": "Everyday Headphones",
+    "category": "Office",
+    "priceCents": 22840,
+    "rating": 2,
+    "reviews": 47,
+    "tags": [
+      "bestseller",
+      "handmade",
+      "eco"
+    ],
+    "description": "Works with the accessories you already own. Works with the accessories you already own.",
+    "inStock": true
+  },
+  {
+    "id": 60,
+    "name": "Everyday Camp Stove",
+    "category": "Travel",
+    "priceCents": 13014,
+    "rating": 5,
+    "reviews": 874,
+    "tags": [
+      "eco",
+      "gift",
+      "eco"
+    ],
+    "description": "Weighs less than the model it replaces and packs flat. Designed in small batches by an independent studio.",
+    "inStock": true
+  }
+]

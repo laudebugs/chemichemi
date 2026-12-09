@@ -7,6 +7,7 @@
 | `docs/` | Everything written down; see [docs/README.md](../README.md) |
 | `scripts/` | Repo tooling: todo board check, doc-index check, worktree helpers |
 | `.github/` | Workflows, dependabot, PR and issue templates |
+| `experiments/` | Runnable experiments behind research reports; each has a README with its method and results |
 | `.agents/skills/` | Skills; `.claude/skills` symlinks here |
 
 ## One home per concept

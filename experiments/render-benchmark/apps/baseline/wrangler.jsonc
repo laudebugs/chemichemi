@@ -1,0 +1,5 @@
+{
+  "name": "bench-baseline",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-17"
+}
