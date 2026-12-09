@@ -8,5 +8,4 @@ server/
 .marko-run/
 .vite/
 tmp/
-apps/baseline/src/page.js
-apps/baseline/page.html
+apps/baseline/src/pages.js

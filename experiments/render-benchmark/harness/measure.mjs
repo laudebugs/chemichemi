@@ -1,5 +1,6 @@
 // Measures one app: server cost under local workerd, response size, and browser cost.
-// usage: node harness/measure.mjs <app-name> [port]
+// usage: node harness/measure.mjs <app-name> [port] [--page=<path>] [--load-only] [--out=<result-name>]
+// --page measures another path (the baseline app serves each app's captured HTML at /<app-name>).
 import { spawn } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { brotliCompressSync, gzipSync } from 'node:zlib';
@@ -8,7 +9,10 @@ import { chromium } from 'playwright';
 const appName = process.argv[2];
 const port = Number(process.argv[3] ?? 8900);
 const root = new URL('..', import.meta.url).pathname;
-const url = `http://127.0.0.1:${port}/`;
+const option = (name) => process.argv.find((arg) => arg.startsWith(`--${name}=`))?.split('=')[1];
+const loadOnly = process.argv.includes('--load-only');
+const resultName = option('out') ?? appName;
+const url = `http://127.0.0.1:${port}/${option('page') ?? ''}`;
 
 const WARMUP_REQUESTS = 500;
 const LOAD_SECONDS = 20;
@@ -124,8 +128,10 @@ async function runLoad(concurrency, pids) {
 async function measureHtml() {
   const response = await fetch(url, { headers: { 'accept-encoding': 'identity' } });
   const body = Buffer.from(await response.arrayBuffer());
-  mkdirSync(`${root}tmp`, { recursive: true });
-  writeFileSync(`${root}tmp/${appName}.html`, body); // the baseline app is built from one of these
+  if (appName !== 'baseline') {
+    mkdirSync(`${root}tmp`, { recursive: true });
+    writeFileSync(`${root}tmp/${appName}.html`, body); // the baseline app is built from these
+  }
   return {
     bytes: body.length,
     gzipBytes: gzipSync(body, { level: 6 }).length,
@@ -226,14 +232,14 @@ try {
   for (let i = 0; i < WARMUP_REQUESTS; i++) await timedRequest();
 
   const result = {
-    app: appName,
+    app: resultName,
     measuredAt: new Date().toISOString(),
     workerdProcesses: pids.length,
     html: await measureHtml(),
     load: [await runLoad(1, pids), await runLoad(8, pids)],
-    browser: await measureBrowser(),
+    browser: loadOnly ? null : await measureBrowser(),
   };
-  writeFileSync(`${root}results/${appName}.json`, JSON.stringify(result, null, 2) + '\n');
+  writeFileSync(`${root}results/${resultName}.json`, JSON.stringify(result, null, 2) + '\n');
   console.log(JSON.stringify(result, null, 2));
 } finally {
   // Wrangler leaves workerd running if only the npm process is signalled.
