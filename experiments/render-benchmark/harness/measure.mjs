@@ -1,7 +1,7 @@
 // Measures one app: server cost under local workerd, response size, and browser cost.
 // usage: node harness/measure.mjs <app-name> [port]
-import { spawn, execSync } from 'node:child_process';
-import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
+import { spawn } from 'node:child_process';
+import { mkdirSync, readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { brotliCompressSync, gzipSync } from 'node:zlib';
 import { chromium } from 'playwright';
 
@@ -124,6 +124,8 @@ async function runLoad(concurrency, pids) {
 async function measureHtml() {
   const response = await fetch(url, { headers: { 'accept-encoding': 'identity' } });
   const body = Buffer.from(await response.arrayBuffer());
+  mkdirSync(`${root}tmp`, { recursive: true });
+  writeFileSync(`${root}tmp/${appName}.html`, body); // the baseline app is built from one of these
   return {
     bytes: body.length,
     gzipBytes: gzipSync(body, { level: 6 }).length,
@@ -234,7 +236,8 @@ try {
   writeFileSync(`${root}results/${appName}.json`, JSON.stringify(result, null, 2) + '\n');
   console.log(JSON.stringify(result, null, 2));
 } finally {
-  try { process.kill(-preview.pid, 'SIGTERM'); } catch {}
-  await sleep(1000);
-  try { execSync(`pkill -f "port ${port}" || true`); } catch {}
+  // Wrangler leaves workerd running if only the npm process is signalled.
+  for (const pid of [...descendantPids(preview.pid), preview.pid]) {
+    try { process.kill(pid, 'SIGKILL'); } catch {}
+  }
 }
